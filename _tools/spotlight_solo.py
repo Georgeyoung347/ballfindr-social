@@ -14,6 +14,7 @@ CLUB = dict(
     leagues=[('Saturday', 'Essex Alliance League, Div. 3'), ('Sunday', 'Inner London League, Premier')],
     when=[('Training', 'Wednesday'), ('Saturday home', 'Enfield College Sports Centre'), ('Sunday home', 'Victoria Park')],
     wanted='All positions',
+    colours=dict(name=[(243, 245, 241), (223, 5, 8)], glow=(223, 5, 8), stripe=[(30, 84, 160), (243, 245, 241), (223, 5, 8)]),
 )
 slug = 'london-academics'
 
@@ -38,10 +39,10 @@ def header(L, step, total=3):
     chip(L, W / 2, 250, f'CLUB SPOTLIGHT  ·  {step}/{total}', font(XB, 28), (10, 12, 10), GREEN, pad=(24, 12), anchor='m')
 
 
-def finish(L, G=None):
+def finish(L, G=None, gcol=GREEN):
     f = BG.copy()
     if G is not None:
-        g = to_pm(G); f = comp(f, glow(g, 22, 0.5, GREEN)); f = comp(f, g)
+        g = to_pm(G); f = comp(f, glow(g, 22, 0.45, gcol)); f = comp(f, g)
     return comp(f, to_pm(L))
 
 
@@ -56,14 +57,23 @@ def cover():
         b = b.resize((int(b.width * s), int(b.height * s)), Image.LANCZOS)
         L.alpha_composite(b, ((W - b.width) // 2, y)); y += 340
     words = CLUB['short'].split()
+    col = CLUB.get('colours')
     for i, wd in enumerate(words):
-        tgt = G if i == len(words) - 1 else L
+        last = i == len(words) - 1
+        tgt = G if last else L
+        c = (col['name'][min(i, len(col['name']) - 1)] if col else (GREEN if last else WHITE))
         f = fit(d, wd, H1, 200 if not BADGE else 150, W - 140)
-        _, ch = draw_text(tgt, wd, f, GREEN if tgt is G else WHITE, W / 2, y)
+        _, ch = draw_text(tgt, wd, f, c, W / 2, y)
         y += ch + 36
+    if col and col.get('stripe'):
+        sw, sh = 90, 10
+        x0 = W / 2 - sw * len(col['stripe']) / 2
+        for j, sc in enumerate(col['stripe']):
+            d.rounded_rectangle([x0 + j * sw + 3, y - 6, x0 + (j + 1) * sw - 3, y - 6 + sh], radius=5, fill=tuple(sc) + (255,))
+        y += 30
     draw_text(L, f"{CLUB['area']}  ·  Est. {CLUB['founded']}", font(SEMI, 40), (190, 196, 190), W / 2, y + 30)
     draw_text(L, 'Swipe to meet the club  →', font(BOLD, 38), (205, 208, 204), W / 2, 1200)
-    return finish(L, G)
+    return finish(L, G, CLUB['colours']['glow'] if CLUB.get('colours') else GREEN)
 
 
 def story():
