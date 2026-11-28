@@ -114,12 +114,11 @@ def when():
 
 
 def recruiting():
-    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); G = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); G = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(L)
     header(L, 3)
-    draw_text(L, 'NOW RECRUITING', font(XB, 34), GREEN, W / 2, 420, tracking=4)
-    _, ch = draw_text(L, 'ALL', font(H1, 200), WHITE, W / 2, 500)
-    draw_text(G, 'POSITIONS', font(H1, 170), GREEN, W / 2, 500 + ch + 40)
-    draw_text(L, 'Apply to London Academics FC', font(BOLD, 44), WHITE, W / 2, 940)
+    _, ch = draw_text(L, 'NOW', font(H1, 220), WHITE, W / 2, 470)
+    draw_text(G, 'RECRUITING', fit(d, 'RECRUITING', H1, 170, W - 140), GREEN, W / 2, 470 + ch + 44)
+    draw_text(L, f"Apply to {CLUB['name'].title().replace('Fc', 'FC')}", font(BOLD, 44), WHITE, W / 2, 940)
     draw_text(L, 'on BallFindr. Free to join.', font(BOLD, 44), WHITE, W / 2, 1006)
     draw_text(L, 'Link in bio', font(SEMI, 38), (190, 196, 190), W / 2, 1110)
     return finish(L, G)
