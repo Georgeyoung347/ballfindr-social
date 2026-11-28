@@ -5,10 +5,10 @@ W, H = 1080, 1350
 BG = background(W, H, cy=0.38)
 
 CLUBS = [
-    dict(name='SPORTING MAIDSTONE', area='Maidstone, Kent', team="Men's", wanted='All positions welcome',
-         rows=[('Training', 'Monday'), ('Matches', 'Sunday'), ('Experience', 'Welcome, not required')]),
-    dict(name='THAMESIDE WFC', area='Maidenhead', team="Women's  ·  16+", wanted='All positions',
-         rows=[('League', "Thames Valley County Women's"), ('Training', 'Wednesday'), ('Matches', 'Sunday')]),
+    dict(name='CHINGFORD HARRIERS', area='Chingford, East London', team="Men's", wanted='All positions',
+         rows=[('League', 'Essex Alliance League'), ('Division', 'Division Two'), ('Area', 'Chingford')]),
+    dict(name='WANDSWORTH BOROUGH WOMEN', area='Wandsworth, South West London', team="Women's", wanted='All positions',
+         rows=[('League', "Greater London Women's"), ('Division', 'Div. Two South & Central'), ('Area', 'Wandsworth')]),
 ]
 
 
