@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from style_kit import save_jpg
 from lib import logo_rgba, ASSETS
 
-TALL = len(sys.argv) > 1
+TALL = len(sys.argv) > 1 and __name__ == '__main__'
 W, H = 1080, (1920 if TALL else 1350)
 Y0 = 285 if TALL else 0
 OUT = '/home/claude/social/out/'
@@ -166,14 +166,15 @@ def final():
     return im
 
 
-slides = [
-    cover(),
-    upgrade(1, 'Add a clear photo', ['A recent photo of you, ideally in kit', 'Clubs scroll past a blank profile'], 70, {'photo'}, {'photo'}),
-    upgrade(2, 'Area and availability', ['Postcode area, availability and training nights', 'Clubs near you can find you'], 78, {'photo', 'area', 'avail'}, {'area', 'avail'}),
-    upgrade(3, 'A short bio, open to trials', ['Two or three lines on how you play', 'Switch on "Open to trials"'], 86, {'photo', 'area', 'avail', 'bio', 'trial'}, {'bio', 'trial'}),
-    upgrade(4, 'Photos and clips', ['Up to 4 photos and clips, clips up to 20 seconds', 'Put your best one first'], 94, {'photo', 'area', 'avail', 'bio', 'clips', 'trial'}, {'clips'}),
-    final(),
-]
-for i, s in enumerate(slides, 1):
-    save_jpg(s, f'{OUT}player-card-{"tiktok-" if TALL else ""}{i}.jpg')
-print('ok')
+if __name__ == '__main__':
+    slides = [
+        cover(),
+        upgrade(1, 'Add a clear photo', ['A recent photo of you, ideally in kit', 'Clubs scroll past a blank profile'], 70, {'photo'}, {'photo'}),
+        upgrade(2, 'Area and availability', ['Postcode area, availability and training nights', 'Clubs near you can find you'], 78, {'photo', 'area', 'avail'}, {'area', 'avail'}),
+        upgrade(3, 'A short bio, open to trials', ['Two or three lines on how you play', 'Switch on "Open to trials"'], 86, {'photo', 'area', 'avail', 'bio', 'trial'}, {'bio', 'trial'}),
+        upgrade(4, 'Photos and clips', ['Up to 4 photos and clips, clips up to 20 seconds', 'Put your best one first'], 94, {'photo', 'area', 'avail', 'bio', 'clips', 'trial'}, {'clips'}),
+        final(),
+    ]
+    for i, s in enumerate(slides, 1):
+        save_jpg(s, f'{OUT}player-card-{"tiktok-" if TALL else ""}{i}.jpg')
+    print('ok')
